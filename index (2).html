@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 El Secreto de las Plantas 🌿</title>
+    <style>
+        :root {
+            --color-sol: #FFD700;
+            --color-pasto: #4CAF50;
+            --color-agua: #2196F3;
+            --color-tierra: #795548;
+            --borde-grueso: 8px solid #333;
+        }
+
+        body {
+            font-family: 'Arial Round', 'Comic Sans MS', sans-serif;
+            background-color: #FFF9C4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--color-pasto);
+            padding: 40px;
+            border-bottom: var(--borde-grueso);
+            color: white;
+        }
+
+        h1 { font-size: 3.5rem; margin: 0; text-shadow: 4px 4px 0px #1b5e20; }
+
+        .container { padding: 20px; max-width: 900px; margin: auto; }
+
+        .card {
+            background: white;
+            border: var(--borde-grueso);
+            border-radius: 50px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .card.active { display: block; animation: aparecer 0.6s ease-out; }
+
+        @keyframes aparecer {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 { font-size: 3rem; color: #E91E63; margin-bottom: 10px; }
+        p { font-size: 2rem; font-weight: bold; line-height: 1.4; }
+
+        .dibujos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        /* EFECTO SOBRESALIR (HOVER) */
+        .dibujo-box {
+            background: #f0f0f0;
+            border: 5px solid #333;
+            border-radius: 30px;
+            padding: 20px;
+            width: 180px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .dibujo-box:hover {
+            transform: scale(1.15) rotate(3deg);
+            background-color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: #E91E63;
+        }
+
+        .dibujo-box span { font-size: 5rem; display: block; }
+        .dibujo-box b { font-size: 1.5rem; display: block; margin-top: 10px; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border: var(--borde-grueso);
+            border-radius: 50px;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+
+        .boton-gigante {
+            background: #FF5722;
+            color: white;
+            border: 5px solid #bf360c;
+            border-radius: 40px;
+            padding: 25px 50px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #bf360c;
+            margin: 20px;
+        }
+
+        .boton-gigante:active {
+            box-shadow: 0 2px 0 #bf360c;
+            transform: translateY(8px);
+        }
+
+        .caja-sorpresa {
+            background: #9C27B0;
+            font-size: 5rem;
+            padding: 40px;
+            border-radius: 40px;
+            border: var(--borde-grueso);
+            color: white;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 10px 0 #4a148c;
+            transition: transform 0.2s;
+        }
+
+        footer { font-weight: bold; padding: 30px; font-size: 1.2rem; color: #555; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌿 El Secreto de las Plantas 🌿</h1>
+</header>
+
+<div class="container">
+
+    <section class="card active" id="p0">
+        <h2>¿Quieres un cuento? 📖</h2>
+        <p>¡Hola amiguito! Ponte muy cómodo porque vamos a leer un cuento maravilloso.</p>
+        <span style="font-size: 8rem;">🌟</span>
+        <p>¿Estás listo para empezar?</p>
+        <br>
+        <button class="boton-gigante" onclick="irA(1)">¡Sí, vamos! ➡️</button>
+    </section>
+
+    <section class="card" id="p1">
+        <h2>¿Qué pasó en el cuento? 🤔</h2>
+        <p>¡Esa historia fue genial! Ahora dime...</p>
+        <p>1. ¿Les gustó la historia?</p>
+        <p>2. ¿Qué fue lo que más les gustó?</p>
+        <p>3. ¿Cómo creen que termina?</p>
+        <div class="dibujos">
+            <div class="dibujo-box" style="background: #C8E6C9;"><span>🌱</span><b>Ser Vivo</b></div>
+            <div class="dibujo-box" style="background: #FFF9C4;"><span>🌈</span><b>Amiguita</b></div>
+        </div>
+        <button class="boton-gigante" onclick="irA(2)">¡Ver sus partes! ➡️</button>
+    </section>
+
+    <section class="card" id="p2">
+        <h2>Sus partesitas 🦴</h2>
+        <p>¡Mira cómo es por dentro!</p>
+        <div class="dibujos">
+            <div class="dibujo-box" style="background: #D7CCC8;"><span>🪹</span><b>Raíz Real</b><br><small>(Son sus pelitos)</small></div>
+            <div class="dibujo-box" style="background: #DCEDC8;"><span>🎋</span><b>Tallo Verde</b><br><small>(La sostiene)</small></div>
+            <div class="dibujo-box" style="background: #A5D6A7;"><span>🍃</span><b>Hojitas</b><br><small>(Toman sol)</small></div>
+            <div class="dibujo-box" style="background: #F8BBD0;"><span>🌸</span><b>Flor Linda</b><br><small>(Su corona)</small></div>
+        </div>
+        <button class="boton-gigante" onclick="irA(3)">¿Qué comen? 🍎</button>
+    </section>
+
+    <section class="card" id="p3">
+        <h2>¿Qué hay en la caja? 🎁</h2>
+        <p>¡Toca la caja mágica para descubrir qué comen las plantas!</p>
+        <div class="caja-sorpresa" onclick="abrirVentana()">🎁</div>
+        <br>
+        <button class="boton-gigante" onclick="irA(4)">¡Misión de Manos! ✨</button>
+    </section>
+
+    <section class="card" id="p4">
+        <h2>¡A tocar! 🖐️</h2>
+        <p>Busca una planta real y dale un cariñito:</p>
+        <p>1. Toca sus hojitas suaves 🍃</p>
+        <p>2. Huele su perfume rico 👃</p>
+        <button class="boton-gigante" onclick="irA(5)">¡Ya lo hice! 🌈</button>
+    </section>
+
+    <section class="card" id="p5">
+        <h2>¡Magia Verde! 🎨</h2>
+        <p>Las hojas atrapan el sol para darnos aire limpio.</p>
+        <span style="font-size: 6rem;">✨🌬️</span>
+        <br>
+        <button class="boton-gigante" onclick="irA(6)">¡Final! 🏁</button>
+    </section>
+
+    <section class="card" id="p6">
+        <h2>¡ERES UN SÚPER CIENTÍFICO!</h2>
+        <p>¡Te ganaste una medalla!</p>
+        <span style="font-size: 10rem;">🥇</span>
+        <br>
+        <button class="boton-gigante" onclick="location.reload()">Jugar otra vez 🔄</button>
+    </section>
+
+</div>
+
+<div id="ventanaMagica" class="modal">
+    <div class="modal-content">
+        <h2>¡SORPRESA! 🌟</h2>
+        <div class="dibujos">
+            <div class="dibujo-box" style="background: #FFF59D;"><span>☀️</span><b>Mucho Sol</b></div>
+            <div class="dibujo-box" style="background: #BBDEFB;"><span>💧</span><b>Agüita Fresca</b></div>
+        </div>
+        <button class="boton-gigante" onclick="cerrarVentana()">¡Entendido! 👍</button>
+    </div>
+</div>
+
+<footer>
+    <p>Hecho con amor para pequeños exploradores 💖</p>
+</footer>
+
+<script>
+    const mensajes = {
+        p0: "¡Hola amiguito! Ponte muy cómodo porque vamos a leer un cuento maravilloso. Es una historia mágica que te va a encantar. ¿Estás listo? ¡Pulsa el botón y vamos a escuchar!",
+        p1: "¡Qué historia tan bonita! Ahora quiero saber... ¿Les gustó la historia? ¿Qué fue lo que más les gustó de lo que pasó? ¿Y cómo creen que termina esta aventura? ¡Cuéntame!",
+        p2: "Esa historia era sobre El Secreto de las Plantas. Mira sus partes. La raíz son sus pelitos que toman agua, el tallo es su cuerpo fuerte, las hojitas son sus manos y la flor es su corona.",
+        p3: "¡Oh! Mira esa caja misteriosa. Toca el regalo para ver qué secretos tiene guardados para alimentar a las plantas.",
+        p4: "¡Es hora de usar tus manos! Busca una plantita que tengas cerca, toca sus hojas con suavidad y siente su perfume.",
+        p5: "Las hojas tienen mucha magia. Ellas atrapan la luz del sol para darnos aire muy limpio para respirar.",
+        p6: "¡Felicidades! Eres un súper científico. Te ganaste una medalla de oro brillante. ¡Te mando un abrazo muy grande!",
+        sorpresa: "¡Tachán! Las plantas comen solcito brillante y agüita fresca. ¡Qué rico!"
+    };
+
+    function hablar(texto) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const voz = new SpeechSynthesisUtterance(texto);
+            voz.lang = 'es-ES';
+            voz.rate = 0.8;  
+            voz.pitch = 1.3; 
+            window.speechSynthesis.speak(voz);
+        }
+    }
+
+    function irA(paso) {
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        document.getElementById('p' + paso).classList.add('active');
+        window.scrollTo(0,0);
+        hablar(mensajes['p' + paso]);
+    }
+
+    function abrirVentana() {
+        document.getElementById('ventanaMagica').style.display = 'flex';
+        hablar(mensajes.sorpresa);
+    }
+
+    function cerrarVentana() {
+        document.getElementById('ventanaMagica').style.display = 'none';
+    }
+
+    window.onload = () => {
+        setTimeout(() => hablar(mensajes.p0), 1000);
+    };
+</script>
+
+</body>
+</html>
